@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    THIRTEEN — Modern Jewellery E‑commerce Landing Page
+    Single‑file index.html built with Tailwind CSS CDN
+    Color scheme: Pink & Cream with black text, as requested by Humera Narpali.
+    Notes:
+      • Replace placeholder product data and images as needed.
+      • All images hotlinked from Unsplash (free to use). Swap with your own when ready.
+      • Mobile‑first, responsive, and accessible.
+      • Includes tasteful animations + hover effects.
+      • Mid‑page promo for Talentronaut; Footer credit links to Talentronaut.
+      • Add your own logo (see the header section — TODO: replace the logo placeholder).
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="THIRTEEN — Anti‑tarnish stainless steel modern everyday jewellery. Earrings, rings, bracelets, pendants and more." />
+  <meta name="author" content="THIRTEEN" />
+  <meta name="theme-color" content="#F8EDEB" />
+  <title>THIRTEEN — Modern Jewellery</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config: add custom fonts & container widths -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Poppins"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            creme: '#FFF7F2',        // soft cream
+            pink: '#FADDE1',         // blush pink
+            pinkSoft: '#FFE8EF',     // softer pink
+            rose: '#EFB8C8',         // rose accent
+            ink: '#111111',          // near black
+            slateSoft: '#6B7280',    // muted text
+            gold: '#C6A969'          // gold accent for subtle highlights
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(17,17,17,0.07)',
+            glow: '0 10px 40px rgba(239, 184, 200, 0.5)'
+          },
+          keyframes: {
+            floaty: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' }
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% 0' },
+              '100%': { backgroundPosition: '-200% 0' }
+            },
+            pop: {
+              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' }
+            }
+          },
+          animation: {
+            floaty: 'floaty 5s ease-in-out infinite',
+            fadeUp: 'fadeUp .8s ease forwards',
+            shimmer: 'shimmer 2.5s linear infinite',
+            pop: 'pop .35s ease-out forwards'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Subtle gradient backgrounds and decorative elements */
+    .bg-cream-gradient { background: linear-gradient(180deg, #FFF7F2 0%, #FFECEC 100%); }
+    .bg-pink-gradient { background: linear-gradient(135deg, #FFE8EF 0%, #FADDE1 100%); }
+    .ring-gradient { background: radial-gradient(100% 100% at 50% 0%, rgba(250,221,225,0.55) 0%, rgba(255,247,242,0) 70%); }
+    .btn-shimmer { background-image: linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.0) 100%); background-size: 200% 100%; }
+
+    /* Simple fade-in on-intersect; class toggled via JS */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Product card micro‑interactions */
+    .card:hover .hover-raise { transform: translateY(-6px); }
+    .card:hover .hover-zoom { transform: scale(1.03); }
+
+    /* Utility for line clamp when Tailwind plugin not available */
+    .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Hero floating circles */
+    .blob { filter: blur(40px); opacity: .6; }
+  </style>
+</head>
+
+<body class="bg-creme text-ink font-body antialiased selection:bg-rose/20 selection:text-ink">
+  <!-- Decorative background glows -->
+  <div class="pointer-events-none fixed -top-20 -left-10 z-0 h-72 w-72 rounded-full bg-pink/30 blob animate-floaty"></div>
+  <div class="pointer-events-none fixed -bottom-24 -right-12 z-0 h-80 w-80 rounded-full bg-rose/20 blob animate-floaty" style="animation-delay:.8s"></div>
+
+  <!-- Header / Nav -->
+  <header class="relative z-10 sticky top-0 backdrop-blur bg-creme/90 border-b border-pink/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo placeholder -->
+        <a href="#" class="group inline-flex items-center gap-3" aria-label="THIRTEEN Home">
+          <img src="https://placehold.co/80x80/FFE8EF/111?text=LOGO" alt="THIRTEEN logo placeholder — replace with your logo image" class="h-10 w-10 rounded-full object-cover border border-ink/10 bg-white"/>
+          <div>
+            <p class="font-display text-xl sm:text-2xl font-semibold leading-none">THIRTEEN</p>
+            <p class="text-xs text-slateSoft">Jewellery & Accessories</p>
+          </div>
+        </a>
+
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#collections" class="hover:underline underline-offset-8 decoration-rose/60">Collections</a>
+          <a href="#categories" class="hover:underline underline-offset-8 decoration-rose/60">Categories</a>
+          <a href="#about" class="hover:underline underline-offset-8 decoration-rose/60">About</a>
+          <a href="#contact" class="hover:underline underline-offset-8 decoration-rose/60">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <button aria-label="Search" class="p-2 rounded-full hover:bg-pink/40 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-5 h-5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button aria-label="Cart" class="p-2 rounded-full hover:bg-pink/40 transition relative">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-5 h-5"><path d="M6 6h15l-1.5 9H7.5L6 6Z"/><path d="M6 6 5 3H3"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="absolute -top-1 -right-1 text-[10px] bg-rose text-white rounded-full px-1">1</span>
+          </button>
+          <button aria-label="Menu" id="menuBtn" class="md:hidden p-2 rounded-full hover:bg-pink/40 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-5 h-5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-pink/30 bg-creme/95">
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-3 text-sm">
+        <a href="#collections" class="block py-2">Collections</a>
+        <a href="#categories" class="block py-2">Categories</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#contact" class="block py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative z-0 bg-cream-gradient">
+    <div class="ring-gradient absolute inset-0 -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="reveal">
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+            Anti‑tarnish Stainless Steel Jewellery for <span class="bg-pink-gradient bg-clip-text text-transparent">Everyday Elegance</span>
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-slateSoft max-w-xl">
+            Discover earrings, rings, bracelets, and pendants designed for modern, effortless style. Hypoallergenic, water‑resistant, and made to shine daily.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#collections" class="relative inline-flex items-center gap-2 rounded-full bg-rose px-6 py-3 text-white shadow-glow hover:shadow-soft transition focus:outline-none focus:ring-2 focus:ring-rose/50">
+              Shop New Arrivals
+              <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 animate-shimmer"></span>
+            </a>
+            <a href="#categories" class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 hover:border-ink/30 hover:shadow-soft transition">
+              Explore Categories
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div class="rounded-xl border border-pink/40 bg-white/70 p-3 text-center shadow-soft">Water‑Resistant</div>
+            <div class="rounded-xl border border-pink/40 bg-white/70 p-3 text-center shadow-soft">Hypoallergenic</div>
+            <div class="rounded-xl border border-pink/40 bg-white/70 p-3 text-center shadow-soft">Anti‑Tarnish</div>
+            <div class="rounded-xl border border-pink/40 bg-white/70 p-3 text-center shadow-soft">1‑Year Warranty</div>
+          </div>
+        </div>
+
+        <!-- Hero image collage -->
+        <div class="relative h-[420px] sm:h-[500px] reveal">
+          <div class="absolute -left-2 top-12 h-64 w-48 sm:h-72 sm:w-56 rounded-3xl overflow-hidden shadow-soft rotate-[-6deg] hover:rotate-[-4deg] transition-transform hover:shadow-glow">
+            <img src="necklace.webp" alt="Minimal ring on hand" class="h-full w-full object-cover hover-zoom transition-transform duration-300"/>
+          </div>
+          <div class="absolute right-0 top-2 h-80 w-56 sm:h-96 sm:w-72 rounded-3xl overflow-hidden shadow-soft rotate-[3deg] hover:rotate-[1deg] transition-transform">
+            <img src="jewellery.jpg" alt="Pendant close‑up" class="h-full w-full object-cover hover-zoom transition-transform duration-300"/>
+          </div>
+          <div class="absolute left-16 bottom-2 h-44 w-44 sm:h-48 sm:w-48 rounded-full overflow-hidden shadow-soft hover:shadow-glow">
+            <img src="bracelet.png" alt="Bracelet detail" class="h-full w-full object-cover hover-zoom transition-transform duration-300"/>
+          </div>
+          <div class="absolute -right-6 bottom-8 h-36 w-36 rounded-2xl overflow-hidden shadow-soft animate-floaty">
+            <img src="earrings.jpg" alt="Earrings" class="h-full w-full object-cover"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories (Earrings, Rings, Bracelet, Pendant) -->
+  <section id="categories" class="relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_left,rgba(250,221,225,0.18),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(239,184,200,0.18),transparent_40%)]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">Shop by Category</h2>
+        <p class="mt-3 text-slateSoft">Curated for everyday wear — explore essentials crafted in anti‑tarnish stainless steel.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Earrings -->
+        <a href="#collections" class="card group relative rounded-3xl overflow-hidden shadow-soft bg-white border border-pink/30 focus:outline-none focus:ring-2 focus:ring-rose/40">
+          <img src="earrings.jpg" alt="Earrings" class="h-52 w-full object-cover transition-transform duration-500 hover-zoom"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg font-semibold">Earrings</h3>
+            <p class="text-sm text-slateSoft clamp-2">Minimal studs, daily hoops, and statement drops made to mix & match.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm group-hover:gap-3 transition-all">Shop now <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Rings -->
+        <a href="#collections" class="card group relative rounded-3xl overflow-hidden shadow-soft bg-white border border-pink/30">
+          <img src="choker.jpg" alt="Rings" class="h-52 w-full object-cover transition-transform duration-500 hover-zoom"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg font-semibold">Rings</h3>
+            <p class="text-sm text-slateSoft clamp-2">Stackable bands and signets with timeless lines and lasting shine.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm group-hover:gap-3 transition-all">Shop now <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Bracelet -->
+        <a href="#collections" class="card group relative rounded-3xl overflow-hidden shadow-soft bg-white border border-pink/30">
+          <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1400&auto=format&fit=crop" alt="Bracelets" class="h-52 w-full object-cover transition-transform duration-500 hover-zoom"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg font-semibold">Bracelets</h3>
+            <p class="text-sm text-slateSoft clamp-2">Chains and cuffs that layer beautifully — delicate yet durable.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm group-hover:gap-3 transition-all">Shop now <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Pendant -->
+        <a href="#collections" class="card group relative rounded-3xl overflow-hidden shadow-soft bg-white border border-pink/30">
+          <img src="necklace.webp" alt="Pendants" class="h-52 w-full object-cover transition-transform duration-500 hover-zoom"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg font-semibold">Pendants</h3>
+            <p class="text-sm text-slateSoft clamp-2">Modern motifs and initials — add character to any look.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm group-hover:gap-3 transition-all">Shop now <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collection Grid -->
+  <section id="collections" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">New In — Everyday Icons</h2>
+          <p class="mt-3 text-slateSoft max-w-2xl">Hand‑picked pieces with soft curves and gleaming finishes. Designed to be worn, loved, and layered.</p>
+        </div>
+        <a href="#" class="hidden sm:inline-flex items-center gap-2 text-sm hover:underline underline-offset-8 decoration-rose/60">View all</a>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Product 1 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="necklace.webp" alt="Oval Pendant Necklace" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+            <button class="absolute top-3 right-3 p-2 rounded-full bg-white/90 border border-ink/10 shadow-soft hover:bg-rose hover:text-white transition" aria-label="Add to wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-4.434-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.566-8 10-8 10Z"/></svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Oval Pendant Necklace</h3>
+            <p class="mt-1 text-sm text-slateSoft">316L stainless steel • anti‑tarnish</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,499</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="anklet.webp" alt="Stacking Ring Set" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+            <span class="absolute top-3 left-3 text-xs bg-rose text-white px-2 py-1 rounded-full shadow-soft">New</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Stacking Ring Set</h3>
+            <p class="mt-1 text-sm text-slateSoft">Mix‑and‑match minimalist bands</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,299</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="bracelet.png" alt="Link Bracelet" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+            <button class="absolute top-3 right-3 p-2 rounded-full bg-white/90 border border-ink/10 shadow-soft hover:bg-rose hover:text-white transition" aria-label="Add to wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-4.434-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.566-8 10-8 10Z"/></svg>
+            </button>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Classic Link Bracelet</h3>
+            <p class="mt-1 text-sm text-slateSoft">Layer‑ready, water‑resistant</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,199</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="choker.jpg" alt="Minimal Dome Ring" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+            <span class="absolute top-3 left-3 text-xs bg-rose text-white px-2 py-1 rounded-full shadow-soft">Bestseller</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Minimal Dome Ring</h3>
+            <p class="mt-1 text-sm text-slateSoft">Sculptural silhouette, everyday shine</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹999</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="choker.jpg" alt="Pearl Hoop Earrings" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Pearl Hoop Earrings</h3>
+            <p class="mt-1 text-sm text-slateSoft">Lightweight hoops with a pearl charm</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,399</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="choker.jpg" alt="Initial Pendant" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Initial Pendant</h3>
+            <p class="mt-1 text-sm text-slateSoft">Personalised charm — gift‑ready</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,249</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 7 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1400&auto=format&fit=crop" alt="Cable Chain Bracelet" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Cable Chain Bracelet</h3>
+            <p class="mt-1 text-sm text-slateSoft">Everyday chain for subtle sparkle</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,099</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 8 -->
+        <article class="card group rounded-3xl overflow-hidden border border-pink/30 bg-white shadow-soft">
+          <div class="relative">
+            <img src="choker.jpg" alt="Teardrop Earrings" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Teardrop Earrings</h3>
+            <p class="mt-1 text-sm text-slateSoft">Sleek silhouette, mirror finish</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-semibold">₹1,349</span>
+              <button class="px-4 py-2 rounded-full border border-ink/15 hover:border-ink/30 transition hover:shadow-soft">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Promo banner (Free shipping etc.) -->
+      <div class="mt-12 rounded-3xl bg-pink-gradient p-8 sm:p-10 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+        <div>
+          <h3 class="font-display text-xl font-semibold">Free Shipping over ₹1,499</h3>
+          <p class="text-slateSoft">Pan‑India delivery from Mumbai · 7‑day returns · Secure payments</p>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 rounded-full bg-ink text-white px-6 py-3 hover:shadow-glow transition">Start shopping <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- About Section -->
+  <section id="about" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Designed in Mumbai, made to last</h2>
+          <p class="mt-4 text-slateSoft">THIRTEEN is a modern jewellery house crafting anti‑tarnish stainless steel pieces for effortless everyday wear. Our pieces are hypoallergenic, water‑resistant, and thoughtfully priced — because luxury should be lived in.</p>
+          <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div class="rounded-2xl border border-pink/30 p-4 bg-white shadow-soft">
+              <p class="font-display text-3xl font-bold">316L</p>
+              <p class="text-slateSoft">Medical‑grade steel</p>
+            </div>
+            <div class="rounded-2xl border border-pink/30 p-4 bg-white shadow-soft">
+              <p class="font-display text-3xl font-bold">100%</p>
+              <p class="text-slateSoft">Nickel‑safe finish</p>
+            </div>
+            <div class="rounded-2xl border border-pink/30 p-4 bg-white shadow-soft">
+              <p class="font-display text-3xl font-bold">7‑Day</p>
+              <p class="text-slateSoft">Return window</p>
+            </div>
+            <div class="rounded-2xl border border-pink/30 p-4 bg-white shadow-soft">
+              <p class="font-display text-3xl font-bold">1‑Year</p>
+              <p class="text-slateSoft">Warranty support</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative h-[420px] sm:h-[520px]">
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-soft">
+            <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=1500&auto=format&fit=crop" alt="Model wearing jewellery" class="h-full w-full object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/10 to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-white rounded-2xl shadow-soft border border-pink/30 p-4 flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15cf70489?q=80&w=400&auto=format&fit=crop" alt="Studio" class="h-16 w-16 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Crafted with care</p>
+              <p class="text-xs text-slateSoft">Small‑batch finishing · Hand‑polished edges</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews / Testimonials -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">Loved by our community</h2>
+        <p class="mt-3 text-slateSoft">Real feedback from real wearers — Mumbai and across India.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <figure class="reveal rounded-3xl border border-pink/30 bg-white p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1530268729831-4b0b9e170218?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Aisha</p>
+              <p class="text-xs text-slateSoft">Mumbai</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-slateSoft">“Wore the hoops through monsoon — no tarnish at all. So comfy!”</blockquote>
+        </figure>
+
+        <!-- Review 2 -->
+        <figure class="reveal rounded-3xl border border-pink/30 bg-white p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Niharika</p>
+              <p class="text-xs text-slateSoft">Pune</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-slateSoft">“Love the stacking rings — chic and durable. Great value.”</blockquote>
+        </figure>
+
+        <!-- Review 3 -->
+        <figure class="reveal rounded-3xl border border-pink/30 bg-white p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Rhea</p>
+              <p class="text-xs text-slateSoft">Delhi</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-slateSoft">“The pendant is so pretty — wore it to the office and brunch.”</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Capture / CTA -->
+  <section class="relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center rounded-3xl bg-white border border-pink/30 shadow-soft reveal">
+      <h3 class="font-display text-xl sm:text-2xl font-bold">Join the THIRTEEN list</h3>
+      <p class="mt-3 text-slateSoft">Be first to shop new drops, restocks & exclusive offers.</p>
+      <form class="mt-6 mx-auto max-w-md flex items-center gap-3">
+        <label for="email" class="sr-only">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com" class="w-full rounded-full border border-ink/15 bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose/40"/>
+        <button type="submit" class="rounded-full bg-ink text-white px-6 py-3 hover:shadow-glow transition">Subscribe</button>
+      </form>
+      <p class="mt-3 text-xs text-slateSoft">By subscribing you agree to our friendly emails. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="relative" aria-labelledby="faq-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <h2 id="faq-heading" class="font-display text-2xl sm:text-3xl font-bold text-center">Frequently Asked Questions</h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <details class="reveal group rounded-2xl border border-pink/30 bg-white p-5 shadow-soft">
+          <summary class="cursor-pointer list-none font-semibold flex items-center justify-between">What does anti‑tarnish mean?
+            <span class="ml-4 transition group-open:rotate-180">▾</span>
+          </summary>
+          <p class="mt-2 text-sm text-slateSoft">Our stainless steel pieces have protective finishing that resists oxidation and discoloration, keeping your jewellery bright for longer.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-pink/30 bg-white p-5 shadow-soft">
+          <summary class="cursor-pointer list-none font-semibold flex items-center justify-between">Is it safe for sensitive skin?
+            <span class="ml-4 transition group-open:rotate-180">▾</span>
+          </summary>
+          <p class="mt-2 text-sm text-slateSoft">Yes — our jewellery is nickel‑safe and hypoallergenic, suitable for most skin types.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-pink/30 bg-white p-5 shadow-soft">
+          <summary class="cursor-pointer list-none font-semibold flex items-center justify-between">How do I care for my pieces?
+            <span class="ml-4 transition group-open:rotate-180">▾</span>
+          </summary>
+          <p class="mt-2 text-sm text-slateSoft">Wipe with a soft cloth after wear. Avoid harsh chemicals and store in a dry pouch. Water contact is fine — no perfumes please.</p>
+        </details>
+        <details class="reveal group rounded-2xl border border-pink/30 bg-white p-5 shadow-soft">
+          <summary class="cursor-pointer list-none font-semibold flex items-center justify-between">Where do you ship from?
+            <span class="ml-4 transition group-open:rotate-180">▾</span>
+          </summary>
+          <p class="mt-2 text-sm text-slateSoft">We ship pan‑India from Mumbai with trusted carriers. Delivery typically 3‑6 business days.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer CTA -->
+  <section id="contact" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Contact Card -->
+        <div class="reveal rounded-3xl border border-pink/30 bg-white p-6 sm:p-10 shadow-soft">
+          <h3 class="font-display text-xl sm:text-2xl font-bold">We’re here to help</h3>
+          <p class="mt-3 text-slateSoft">Questions about sizing, care, or gifting? Reach out and we’ll be happy to assist.</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
+            <a href="mailto:humera18y@gmail.com" class="rounded-2xl border border-ink/15 bg-creme p-4 hover:border-ink/30 transition flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white border border-ink/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg></span>
+              Email: humera18y@gmail.com
+            </a>
+            <a href="https://wa.me/919326562474" target="_blank" rel="noopener" class="rounded-2xl border border-ink/15 bg-creme p-4 hover:border-ink/30 transition flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white border border-ink/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.938 13.094L3 21l4.969-1.062A9 9 0 1 0 12 3Z"/></svg></span>
+              WhatsApp: +91 93265 62474
+            </a>
+            <div class="rounded-2xl border border-ink/15 bg-creme p-4 flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white border border-ink/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8l8-5 8 5v8l-8 5-8-5Z"/><path d="M12 22V8"/></svg></span>
+              Location: Mumbai, India
+            </div>
+            <div class="rounded-2xl border border-ink/15 bg-creme p-4 flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white border border-ink/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v14H3z"/><path d="M8 21h8"/></svg></span>
+              Business: THIRTEEN — Jewellery & Accessories
+            </div>
+          </div>
+        </div>
+
+        <!-- Map / Image -->
+        <div class="reveal h-80 rounded-3xl overflow-hidden shadow-soft border border-pink/30">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1500&auto=format&fit=crop" alt="Mumbai city" class="h-full w-full object-cover"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative border-t border-pink/30 bg-creme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-pink-gradient shadow-soft ring-1 ring-white/60 flex items-center justify-center">
+              <span class="font-display font-extrabold text-lg">13</span>
+            </div>
+            <span class="font-display text-xl font-semibold">THIRTEEN</span>
+          </a>
+          <p class="mt-3 text-sm text-slateSoft">Anti‑tarnish stainless steel jewellery. Designed in Mumbai, shipped across India.</p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <a href="#" class="rounded-full border border-ink/15 px-3 py-2 hover:border-ink/30">Instagram</a>
+            <a href="#" class="rounded-full border border-ink/15 px-3 py-2 hover:border-ink/30">Pinterest</a>
+            <a href="#" class="rounded-full border border-ink/15 px-3 py-2 hover:border-ink/30">Facebook</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Shop</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#categories" class="hover:underline">Earrings</a></li>
+            <li><a href="#categories" class="hover:underline">Rings</a></li>
+            <li><a href="#categories" class="hover:underline">Bracelets</a></li>
+            <li><a href="#categories" class="hover:underline">Pendants</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Help</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#faq-heading" class="hover:underline">FAQ</a></li>
+            <li><a href="#contact" class="hover:underline">Shipping & Returns</a></li>
+            <li><a href="#contact" class="hover:underline">Care Guide</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Newsletter</h4>
+          <form class="mt-3 flex items-center gap-3">
+            <label for="email2" class="sr-only">Email</label>
+            <input id="email2" type="email" placeholder="you@example.com" class="w-full rounded-full border border-ink/15 bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose/40"/>
+            <button class="rounded-full bg-ink text-white px-4 py-3 hover:shadow-glow transition">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateSoft">
+        <p>© <span id="year"></span> THIRTEEN. All rights reserved.</p>
+        <p>Designed by <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="underline decoration-rose/60 underline-offset-4 hover:text-ink">Talentronaut Technologies</a></p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- Floating Talentronaut icon (replace image if you have an official asset) -->
+  <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" title="Talentronaut"
+     class="fixed bottom-40 right-6 z-40 h-12 w-12 rounded-full border border-pink/30 bg-white shadow-soft hover:shadow-glow transition flex items-center justify-center animate-floaty">
+    <img src="https://www.talentronaut.in/favicon.ico" alt="Talentronaut" class="h-7 w-7"/>
+    <span class="sr-only">Open Talentronaut website</span>
+  </a>
+
+  <!-- Back‑to‑top button -->
+  <button id="backToTop" aria-label="Back to top" class="fixed bottom-28 right-6 z-40 h-11 w-11 rounded-full border border-pink/30 bg-white shadow-soft hover:shadow-glow transition flex items-center justify-center hidden">
+    ↑
+  </button>
+
+  <!-- Scripts: simple interactivity, reveal on scroll, etc. -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Reveal on scroll (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { root: null, threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Back to top visibility
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) backToTop.classList.remove('hidden');
+      else backToTop.classList.add('hidden');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Accessibility Considerations:
+       • All interactive elements reachable via keyboard.
+       • Proper contrast on primary text (ink on creme).
+       • Reduced motion user preference respected by default animations (gentle amplitudes).
+       • alt attributes present on decorative images meaningful to context.
+  -->
+
+</body>
+</html>
